@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS/all.min.css">
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/syle.css">
+</head>
+<body>
+  <!-- Side Navbar -->
+    <div id="sideNav" class="side-nav">
+        <div class="side-nav-header">
+            <div class="logo-container">
+                <img src="https://via.placeholder.com/50/ffc107/000000?text=Y" alt="Yummy" class="logo-img">
+                <h2 class="logo-text">Yummy</h2>
+            </div>
+            <button id="closeBtn" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="side-nav-menu">
+            <li><a href="#search" class="nav-item">Search</a></li>
+            <li><a href="#categories" class="nav-item">Categories</a></li>
+            <li><a href="#area" class="nav-item">Area</a></li>
+            <li><a href="#ingredients" class="nav-item">Ingredients</a></li>
+            <li><a href="#contact" class="nav-item">Contact Us</a></li>
+        </ul>
+        <div class="side-nav-footer">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="copyright">Copyright © 2025<br>All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <!-- Menu Toggle Button -->
+    <button id="menuToggle" class="menu-toggle d-flex justify-content-between flex-column">
+        <img src="images/logo (1).png" class="logo" alt="">
+        <i class="fas fa-bars w-100"></i>
+        <div>
+            <i class="fa-solid fa-globe d-block"></i>
+                <i class="fa-solid fa-share-nodes"></i>
+        </div>
+        
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container-fluid">
+                <div id="mealsContainer" class="row g-4">
+                    <!-- Meals will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search" class="section">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 class="text-center mb-5">Search for Meals</h2>
+                        <div class="search-box d-flex">
+                            <input type="text" id="searchName" class="form-control me-2 name" placeholder="Search for a meal by name...">
+                            <input type="text" id="searchLetter" class="form-control letter" placeholder="Search for a meal by first letter... " maxlength="1">
+
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                <div id="searchResults" class="row g-4 mt-4">
+                    <!-- Search results will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="section">
+            <div class="container-fluid">
+                <h2 class="text-center mb-5">Categories</h2>
+                <div id="categoriesContainer" class="row g-4">
+                    <!-- Categories will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Area Section -->
+        <section id="area" class="section">
+            <div class="container-fluid">
+                <h2 class="text-center mb-5">Browse by Area</h2>
+                <div id="areaContainer" class="row g-3">
+                    <!-- Areas will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Ingredients Section -->
+        <section id="ingredients" class="section">
+            <div class="container-fluid">
+                <h2 class="text-center mb-5">Ingredients</h2>
+                <div id="ingredientsContainer" class="row g-4">
+                    <!-- Ingredients will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 class="text-center mb-5">Contact Us</h2>
+                        <div class="contact-form">
+                            <div class="mb-4">
+                                <label for="name" class="label-form"></label>
+                                <input oninput="validateAllInputs(this)" type="text" id="name" class="form-control" placeholder="Enter Your Name">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="label-form"></label>
+                                <input oninput="validateAllInputs(this)" type="email" id="email" class="form-control" placeholder="Enter Your Email">
+                            </div>
+                            <div class="mb-4">
+                                <label for="phone" class="label-form"></label>
+                                <input oninput="validateAllInputs(this)" type="tel" id="phone" class="form-control" placeholder="Enter Your Phone">
+                            </div>
+                            <div class="mb-4">
+                                <label for="age" class="label-form"></label>
+                                <input oninput="validateAllInputs(this)" type="number" id="age" class="form-control" placeholder="Enter Your Age">
+                            </div>
+                            <div class="mb-4">
+                                <label for="password" class="label-form"></label>
+                                <input oninput="validateAllInputs(this)" type="password" id="password" class="form-control" placeholder="Enter Your Password">
+                            </div>
+                            <div class="mb-4"> 
+                                <label for="repassword" class="label-form"></label>
+                                <input oninput="validateAllInputs(this)" type="password" id="repassword" class="form-control" placeholder="Repassword">
+                            </div>
+                            <button  class="btn btn-warning w-100 " id="sendMessageBtn">Send Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner-border text-warning" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+      <!-- Recipe Details Modal -->
+    <div id="recipeModal" class="recipe-modal">
+        <div class="recipe-modal-content">
+            <button class="recipe-close-btn" id="recipeCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="recipeDetails" class="row"></div>
+        </div>
+    </div>
+
+    
+
+    <script src="JS/bootstrap.bundle.min.js"></script>
+    <script src="JS/scipt.js"></script>
+</body>
+</html>
